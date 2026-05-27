@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body class="design">
+  
+  
+    <main class="lowerPage inquiry">
+        <section class="inquiry-sec01">
+            <div class="container">
+                <div class="inquiry-sec01__inner">
+                    <h2 class="ttl ttl--blue ttl--center">
+                        お問い合わせ
+                    </h2>
+                    
+                    <div class="confirm-table-wrapper">
+                        <table class="confirm-table">
+                            [confirm_fields]
+                        </table>
+                    </div>
+                    
+                    <form method="POST" action="">
+                        <input type="hidden" name="csrf_token" value="[csrf_token]">
+                        
+                        <div class="btn-group">
+                            <div class="btn">
+                              <a href="index.php" class="btn__link">
+                                  <div class="btnSpan btn-back">
+                                      入力画面に戻る
+                                  </div>
+                              </a>
+                            </div>
+                            <div class="btn">
+                              <button type="submit" class="btn__link">
+                                  <div class="btnSpan">
+                                      送信
+                                  </div>
+                              </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+  
+  
+  <script src="./assets/js/jquery-3.7.1.min.js"></script>
+</body>
+</html>

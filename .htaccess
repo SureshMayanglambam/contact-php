@@ -1,0 +1,9 @@
+# Block direct browser access to sensitive files
+<FilesMatch "^\.env|\.env\..*|\.gitignore|\.git.*|composer\.(json|lock)|package(-lock)?\.json$">
+    Require all denied
+</FilesMatch>
+
+# Block access to internal directories
+RedirectMatch 404 /\.git
+RedirectMatch 404 /config/
+RedirectMatch 404 /vendor/

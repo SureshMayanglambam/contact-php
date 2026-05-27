@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body class="design">
+    
+    <main class="lowerPage inquiry">
+        <section class="inquiry-sec01">
+            <div class="container">
+                <div class="inquiry-sec01__inner">
+                    <h2 class="ttl ttl--blue ttl--center">
+                        お問い合わせ
+                    </h2>
+
+                    <form class="form-content" method="POST" action="">
+                        <input type="hidden" name="csrf_token" value="[csrf_token]">
+                    
+                        <!-- お問い合わせ種別 -->
+                            <div class="form-group">
+                                [inquiry_type]
+                            </div>
+
+                        <!-- お問い合わせ種別 -->
+                            <div class="form-group">
+                                [checkbox_type]
+                            </div>
+                    
+                        <!-- 氏名 -->
+                            <div class="form-group">
+                                [name]
+                            </div>
+                    
+                        <!-- フリガナ -->
+                            <div class="form-group">
+                                [furigana]
+                            </div>
+                    
+                        <!-- 電話番号 -->
+                            <div class="form-group">
+                                [tel]
+                            </div>
+                    
+                        <!-- メールアドレス -->
+                            <div class="form-group">
+                                [email]
+                            </div>
+                    
+                        <!-- 郵便番号 -->
+                            <div class="form-group">
+                                [zip]
+                            </div>
+                    
+                        <!-- 都道府県 -->
+                            <div class="form-group">
+                                [prefecture]
+                            </div>
+                    
+                        <!-- 住所 -->
+                            <div class="form-group">
+                                [address]
+                            </div>
+                    
+                        <!-- お問い合わせ内容 -->
+                            <div class="form-group no-bdr">
+                                [message]
+                            </div>
+
+                            <div class="form-group privacy no-bdr">
+                                <label>
+                                    [privacy]
+                                    <div class="text">プライバシーポリシー</div>
+                                </label>
+                            </div>
+                    
+                        <div class="btn">
+                            <button type="submit" class="btn__link">
+                                <div class="btnSpan">
+                                    確認画面へ
+                                </div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+  <script src="./assets/js/jquery-3.7.1.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+送信先: engineers@wonderfuldoor.com
+送信元: engineers@wonderfuldoor.com
+送信元名: お問い合わせフォーム
+件名: 【お問い合わせ】新しいお問い合わせがありました
+
+【お問い合わせ内容】
+--------------------
+お問い合わせ種別: [inquiry_type]
+氏名: [name]
+フリガナ: [furigana]
+電話番号: [tel]
+メールアドレス: [email]
+郵便番号: [zip]
+都道府県: [prefecture]
+住所: [address]
+お問い合わせ内容: [message]
+
+--------------------
+送信日時: [datetime]
+
