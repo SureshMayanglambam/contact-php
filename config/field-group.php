@@ -8,6 +8,10 @@
  * - type: text, tel, email, zip, select, radio, textarea
  * - label: display label
  * - required: true/false
+ * - require_if: conditionally required when another field matches a value
+ *      single:   ['field' => 'inquiry_type', 'value' => 'ラジオ1']
+ *      multiple: ['field' => 'inquiry_type', 'value' => ['ラジオ1', 'ラジオ2']]
+ *      list:     [['field' => 'inquiry_type', 'value' => 'ラジオ1'], ['field' => 'checkbox_type', 'value' => 'チェック2']]
  * - placeholder: placeholder text
  * - options: array for select/radio types (key => label)
  * - validation: additional validation rules (optional)
@@ -106,6 +110,7 @@ return [
         'label' => '住所',
         'class' => 'input-text',
         'required' => false,
+        'require_if' => ['field' => 'inquiry_type', 'value' => 'ラジオ5'],
         'placeholder' => '港区港南一丁目6番31号 品川東急ビル7階'
     ],
     'message' => [

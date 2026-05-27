@@ -25,6 +25,52 @@ function get_field($name) {
     return isset($fields[$name]) ? $fields[$name] : null;
 }
 
+function normalize_require_if($requireIf) {
+    if (!is_array($requireIf)) {
+        return [];
+    }
+
+    $conditions = isset($requireIf['field']) ? [$requireIf] : $requireIf;
+    $normalized = [];
+
+    foreach ($conditions as $cond) {
+        if (!isset($cond['field'])) {
+            continue;
+        }
+        $expected = isset($cond['value']) ? $cond['value'] : null;
+        $normalized[] = [
+            'field' => $cond['field'],
+            'value' => is_array($expected) ? array_values($expected) : [$expected],
+        ];
+    }
+
+    return $normalized;
+}
+
+function is_field_required($field, $formData = []) {
+    if (isset($field['required']) && $field['required']) {
+        return true;
+    }
+
+    if (isset($field['require_if'])) {
+        foreach (normalize_require_if($field['require_if']) as $cond) {
+            $depValue = isset($formData[$cond['field']]) ? $formData[$cond['field']] : '';
+
+            if (is_array($depValue)) {
+                foreach ($cond['value'] as $ev) {
+                    if (in_array($ev, $depValue, true)) {
+                        return true;
+                    }
+                }
+            } elseif (in_array($depValue, $cond['value'], true)) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
 /**
  * Render a single field by name
  * Use this function in your HTML to manually place form fields
@@ -71,7 +117,7 @@ function render_field($field, $formData = [], $errors = []) {
     $type = $field['type'];
     $label = $field['label'];
     $class = isset($field['class']) ? $field['class'] : '';
-    $required = isset($field['required']) && $field['required'];
+    $required = is_field_required($field, $formData);
     $value = isset($formData[$name]) ? $formData[$name] : '';
     $options = isset($field['options']) ? $field['options'] : [];
     $placeholder = isset($field['placeholder']) ? $field['placeholder'] : '';
@@ -84,10 +130,19 @@ function render_field($field, $formData = [], $errors = []) {
     // $output .= '</label>';
 
     if (isset($field['label']) && trim($field['label']) !== '') {
-        $output .= '<label class="text-label" for="' . htmlspecialchars($name) . '">';
+        $requireIfRules = isset($field['require_if']) ? normalize_require_if($field['require_if']) : [];
+        $hasRequireIf = !empty($requireIfRules);
+        $requireIfAttr = '';
+        if ($hasRequireIf) {
+            $rulesJson = json_encode($requireIfRules, JSON_UNESCAPED_UNICODE);
+            $requireIfAttr = ' data-require-if="' . htmlspecialchars($rulesJson, ENT_QUOTES) . '"';
+        }
+
+        $output .= '<label class="text-label" for="' . htmlspecialchars($name) . '"' . $requireIfAttr . '>';
         $output .= htmlspecialchars($label);
-        if ($required) {
-            $output .= ' <span class="required">必須</span>';
+        if ($required || $hasRequireIf) {
+            $badgeStyle = $required ? '' : ' style="display:none"';
+            $output .= ' <span class="required"' . $badgeStyle . '>必須</span>';
         }
         $output .= '</label>';
     }
@@ -257,8 +312,8 @@ function validate_form($formData) {
         $name = $field['name'];
         $type = $field['type'];
         $label = $field['label'];
-        $required = isset($field['required']) && $field['required'];
-        
+        $required = is_field_required($field, $formData);
+
         // $value = isset($formData[$name]) ? trim($formData[$name]) : '';
         $value = isset($formData[$name]) ? $formData[$name] : '';
         if (!is_array($value)) {
@@ -414,10 +469,10 @@ function render_confirm_fields($formData) {
         $label = $field['label'];
         $type = $field['type'];
         $options = isset($field['options']) ? $field['options'] : [];
-        $required = isset($field['required']) && $field['required'];
-        
+        $required = is_field_required($field, $formData);
+
         $value = isset($formData[$name]) ? $formData[$name] : '';
-        
+
         // checkbox (multiple)
         if ($type === 'checkbox' && is_array($value)) {
             $labels = [];
